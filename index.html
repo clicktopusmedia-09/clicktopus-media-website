@@ -1501,6 +1501,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     if (viaWA) {
       const url = 'https://wa.me/919516666886?text=' + encodeURIComponent('Hi Clicktopus Media! 🐙\n' + lines);
       window.open(url, '_blank', 'noopener');
+      window.ctTrack && ctTrack('generate_lead', {method:'whatsapp', form:'contact_form'});
       note.innerHTML = 'Thanks! 🐙 WhatsApp should be open now, just press <b>Send</b>. Didn\'t open? <a href="' + escHtml(url) + '" target="_blank" rel="noopener">Tap here</a>.';
       return;
     }
@@ -1509,6 +1510,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     note.textContent = 'Sending…';
     try {
       const how = await emailLead(lead);
+      window.ctTrack && ctTrack('generate_lead', {method: how === 'sent' ? 'email' : 'email_app', form:'contact_form'});
       if (how === 'sent') { note.innerHTML = '<b>Thanks! 🐙 We got your message</b> and will reply by email within 24 hours.'; form.reset(); }
       else note.innerHTML = 'Your email app should be open now, just press <b>Send</b>. Didn\'t open? Write to <a href="mailto:' + LEAD_MAIL + '">' + LEAD_MAIL + '</a>.';
     } catch (err) {
@@ -1626,12 +1628,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     };
     const msg = () => [`Name: ${A.name}`, A.email ? `Email: ${A.email}` : '', A.phone ? `WhatsApp: ${A.phone}` : '', `Business: ${A.business}`,
       `Need help with: ${label(A.services)}`, `Goal: ${A.goal}`, `Budget: ${A.budget}`, A.plan ? `Plan: ${A.plan}` : ''].filter(Boolean).join('\n');
-    wa.onclick = () => { if (!check('whatsapp')) return; window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent('Hi Clicktopus Media! 🐙 I want to GROW.\n' + msg())}`, '_blank', 'noopener'); A.via = 'whatsapp'; finish(); };
+    wa.onclick = () => { if (!check('whatsapp')) return; window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent('Hi Clicktopus Media! 🐙 I want to GROW.\n' + msg())}`, '_blank', 'noopener'); A.via = 'whatsapp'; window.ctTrack && ctTrack('generate_lead', {method:'whatsapp', form:'quiz'}); finish(); };
     mail.onclick = async () => {
       if (!check('email')) return;
       const lead = { subject: 'New website lead: ' + A.name, name: A.name, email: A.email, body: msg() };
       mail.disabled = wa.disabled = true; hint.textContent = 'Sending…';
-      try { A.via = await emailLead(lead); finish(); }
+      try { A.via = await emailLead(lead); window.ctTrack && ctTrack('generate_lead', {method: A.via === 'sent' ? 'email' : 'email_app', form:'quiz'}); finish(); }
       catch (e) {
         mail.disabled = wa.disabled = false;
         hint.innerHTML = `That didn't go through. <a href="${esc(mailLink(lead.subject, lead.body))}">Email us directly</a> or use WhatsApp.`;
@@ -1675,7 +1677,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     if (window.__lenis) window.__lenis.start();
     setTimeout(() => { quiz.hidden = true; quiz.classList.remove('closing'); launcher.classList.remove('hidden'); }, 240);
   }
-  launcher.onclick = () => openQuiz();
+  launcher.onclick = () => { window.ctTrack && ctTrack('contact_click', {click_location:'chat_launcher', link_text:'chat button'}); openQuiz(); };
   document.getElementById('quizClose').onclick = closeQuiz;
   qback.onclick = closeQuiz;
   addEventListener('keydown', e => { if (e.key === 'Escape' && !quiz.hidden) closeQuiz(); });
@@ -2465,6 +2467,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     addEventListener('load', () => ScrollTrigger.refresh());
   }
 })();
+</script>
+<script>/* click + lead tracking for GTM */
+window.dataLayer=window.dataLayer||[];
+window.ctTrack=function(ev,p){try{dataLayer.push(Object.assign({event:ev,page_path:location.pathname},p||{}));}catch(e){}};
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'',ev=null;
+  if(/wa\.me|api\.whatsapp|whatsapp\.com/i.test(h))ev='whatsapp_click';
+  else if(/^mailto:/i.test(h))ev='email_click';
+  else if(/^tel:/i.test(h))ev='phone_click';
+  else if(/instagram\.com/i.test(h))ev='instagram_click';
+  else if(/#contact$/.test(h))ev='contact_click';
+  if(!ev)return;
+  var sec=a.closest('header,nav,footer,section,[id]');
+  ctTrack(ev,{link_text:(a.textContent||'').trim().slice(0,80),link_url:h.slice(0,200),click_location:sec?(sec.id||sec.tagName.toLowerCase()):'page'});
+},true);
 </script>
 </body>
 </html>

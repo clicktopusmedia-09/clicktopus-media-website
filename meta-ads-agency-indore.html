@@ -433,5 +433,21 @@ footer a:hover { color: var(--primary); }
     <nav><a href="index.html">Home</a><a href="https://www.instagram.com/clicktopus_media/" target="_blank" rel="me noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596450667120" target="_blank" rel="me noopener">Facebook</a><a href="https://www.linkedin.com/company/clicktopus-media/" target="_blank" rel="me noopener">LinkedIn</a></nav>
   </div>
 </footer>
+<script>/* click + lead tracking for GTM */
+window.dataLayer=window.dataLayer||[];
+window.ctTrack=function(ev,p){try{dataLayer.push(Object.assign({event:ev,page_path:location.pathname},p||{}));}catch(e){}};
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'',ev=null;
+  if(/wa\.me|api\.whatsapp|whatsapp\.com/i.test(h))ev='whatsapp_click';
+  else if(/^mailto:/i.test(h))ev='email_click';
+  else if(/^tel:/i.test(h))ev='phone_click';
+  else if(/instagram\.com/i.test(h))ev='instagram_click';
+  else if(/#contact$/.test(h))ev='contact_click';
+  if(!ev)return;
+  var sec=a.closest('header,nav,footer,section,[id]');
+  ctTrack(ev,{link_text:(a.textContent||'').trim().slice(0,80),link_url:h.slice(0,200),click_location:sec?(sec.id||sec.tagName.toLowerCase()):'page'});
+},true);
+</script>
 </body>
 </html>
