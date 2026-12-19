@@ -1121,6 +1121,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .marquee-track, .scroll-hint i { animation: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
   }
+  /* ===== CHRISTMAS START (CSS): delete this whole block after the season ===== */
+  #xmas[hidden] { display: none !important; }
+  .xmas-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px 48px 8px 16px; background: #0e0b1f; color: #fff; font: 500 14px/1.4 var(--font-body); text-align: center; border-bottom: 3px solid; border-image: repeating-linear-gradient(90deg, #d62839 0 18px, #fff 18px 24px, #1f8a4c 24px 42px, #fff 42px 48px) 1; }
+  .xmas-bar a { flex: none; padding: 6px 14px; border-radius: 999px; background: #fff; color: #0e0b1f; font-weight: 600; font-size: 13px; }
+  .xmas-bar button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 14px; cursor: pointer; }
+  html.xmas-has-bar .nav { top: calc(var(--xb, 44px) + 10px); }
+  .xmas-fx { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .xmas-tree { position: absolute; left: 14px; bottom: 10px; width: 84px; height: auto; }
+  .xmas-tree .l { animation: xmas-tw 2.4s ease-in-out infinite; }
+  .xmas-tree .l:nth-of-type(2n) { animation-delay: -.8s; } .xmas-tree .l:nth-of-type(3n) { animation-delay: -1.6s; }
+  .xmas-sleigh { position: absolute; left: 0; bottom: 34px; width: 230px; animation: xmas-fly 25s linear infinite; will-change: transform; }
+  .xmas-sleigh svg { width: 100%; height: auto; animation: xmas-bob 2.2s ease-in-out infinite alternate; }
+  .xmas-snow i { position: absolute; top: -10px; width: 7px; height: 7px; border-radius: 50%; background: #aebfdc; opacity: .55; animation: xmas-fall linear infinite; will-change: transform; }
+  .xmas-on .nav .logo-mark { position: relative; }
+  .xmas-on .nav .logo-mark::after { content: ""; position: absolute; left: 6%; top: -34%; width: 64%; height: 64%; transform: rotate(-16deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 30 Q14 4 30 8 Q38 12 34 22 L30 18 Q26 12 22 16 L30 30Z' fill='%23d62839'/%3E%3Crect x='3' y='27' width='30' height='8' rx='4' fill='%23fff' stroke='%23e7e2f3'/%3E%3Ccircle cx='34' cy='22' r='5' fill='%23fff' stroke='%23e7e2f3'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .xmas-on .hero-form .btn-primary, .xmas-on .contact-form .btn-primary { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #d62839, 0 0 18px 2px rgba(31,138,76,.45); }
+  .xmas-offer { display: flex; gap: 10px; align-items: flex-start; max-width: 560px; margin: 0; padding: 12px 16px; border-radius: 16px; background: linear-gradient(100deg, #fff1f2, #f0fbf4); border: 1px dashed #d62839; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .xmas-offer b { color: #d62839; }
+  .xmas-offer > span:first-child { font-size: 22px; line-height: 1; }
+  html.xmas-on body { background:
+    radial-gradient(900px 520px at 88% 30%, rgba(214,40,57,.10), transparent 70%),
+    radial-gradient(800px 600px at 6% 92%, rgba(31,138,76,.10), transparent 70%),
+    radial-gradient(circle at 50% 50%, rgba(174,191,220,.35) 1.4px, transparent 1.6px) 0 0 / 46px 46px,
+    #fff; background-attachment: fixed; }
+  @keyframes xmas-tw { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @keyframes xmas-fly { from { transform: translateX(-260px); } to { transform: translateX(calc(100vw + 40px)); } }
+  @keyframes xmas-bob { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+  @keyframes xmas-fall { to { transform: translate(var(--dx, 20px), 105vh); } }
+  @media (max-width: 767px) {
+    .xmas-bar { font-size: 12.5px; flex-wrap: wrap; gap: 6px 10px; padding: 7px 44px 7px 12px; }
+    .xmas-tree { width: 58px; }
+    .xmas-sleigh { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-sleigh, .xmas-snow { display: none; }
+    .xmas-tree .l { animation: none; }
+  }
+  /* ===== CHRISTMAS END (CSS) ===== */
 </style>
 </head>
 <body>
@@ -1142,6 +1180,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <a class="leg-tag" href="#service-growth-strategy" data-leg="6" tabindex="-1"><span aria-hidden="true">📈</span>Strategy</a>
   <a class="leg-tag" href="#process" data-leg="5" tabindex="-1"><span aria-hidden="true">📊</span>Analytics</a>
 </div>
+
+<!-- CHRISTMAS START (HTML): delete this whole block after the season -->
+<script>
+  // the one switch: set to false to turn the whole holiday theme off; it also switches itself off after 5 Jan 2027
+  const XMAS_ON = true;
+  window.XMAS = XMAS_ON && new Date() < new Date('2027-01-06T00:00:00');
+  if (window.XMAS) document.documentElement.classList.add('xmas-on');
+</script>
+<div id="xmas" hidden>
+  <div class="xmas-bar" role="region" aria-label="Holiday offer">
+    <span>🎄 Holiday offer: 30% off your first 3 months for clinics that start before 31 Jan, plus a free 3-point plan. Request yours by 31 Dec.</span>
+    <a href="#contact" id="xmasCta">Get my free plan</a>
+    <button type="button" id="xmasClose" aria-label="Close holiday banner">✕</button>
+  </div>
+  <div class="xmas-fx" aria-hidden="true">
+    <div class="xmas-snow" id="xmasSnow"></div>
+    <svg class="xmas-tree" viewBox="0 0 80 100"><path d="M40 8 12 44h12L6 70h16L2 92h76L58 70h16L56 44h12Z" fill="#1f8a4c"/><rect x="34" y="90" width="12" height="9" rx="2" fill="#7a4a2a"/><path d="M40 0l2.6 5.4 5.9.8-4.3 4.1 1 5.9L40 13.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z" fill="#ffc83d"/><g><circle class="l" cx="30" cy="38" r="3" fill="#ff5a5f"/><circle class="l" cx="48" cy="44" r="3" fill="#ffc83d"/><circle class="l" cx="24" cy="62" r="3" fill="#7ad7ff"/><circle class="l" cx="44" cy="58" r="3" fill="#ff5a5f"/><circle class="l" cx="58" cy="66" r="3" fill="#ffc83d"/><circle class="l" cx="18" cy="84" r="3" fill="#ffc83d"/><circle class="l" cx="38" cy="80" r="3" fill="#7ad7ff"/><circle class="l" cx="60" cy="86" r="3" fill="#ff5a5f"/></g></svg>
+    <div class="xmas-sleigh"><svg viewBox="0 0 230 80"><g transform="translate(-140 0)"><path d="M150 40h56l8-12v28q-4 12-18 12h-46z" fill="#d62839"/><path d="M144 72h70q8 0 10-8" stroke="#c9a227" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="178" cy="30" r="9" fill="#d62839"/><circle cx="178" cy="26" r="6" fill="#f3c9a8"/><path d="M171 24q7-14 15-2z" fill="#d62839"/><circle cx="186" cy="20" r="2.5" fill="#fff"/><path d="M172 29q6 8 12 0" fill="#fff"/><rect x="190" y="28" width="12" height="12" rx="2" fill="#1f8a4c"/><path d="M196 28v12M190 34h12" stroke="#ffc83d" stroke-width="2"/></g><path d="M72 44 Q104 38 126 46" stroke="#c9a227" stroke-width="2" fill="none"/><g transform="translate(96 0)"><g fill="#8a5a3b"><ellipse cx="44" cy="44" rx="15" ry="9"/><ellipse cx="94" cy="44" rx="15" ry="9"/></g><g stroke="#8a5a3b" stroke-width="3" stroke-linecap="round" fill="none"><path d="M36 52l-4 14M52 52l4 14M86 52l-4 14M102 52l4 14M56 38l6-12M106 38l6-12"/><path d="M60 24l-4-8M62 24l6-8M110 24l-4-8M112 24l6-8" stroke-width="2"/></g><circle cx="62" cy="30" r="7" fill="#8a5a3b"/><circle cx="112" cy="30" r="7" fill="#8a5a3b"/><circle cx="118" cy="31" r="2.8" fill="#d62839"/><circle cx="68" cy="31" r="2" fill="#222"/><path d="M60 46 Q70 42 80 46" stroke="#c9a227" stroke-width="2" fill="none"/></g></svg></div>
+  </div>
+</div>
+<!-- CHRISTMAS END (HTML) -->
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
@@ -2012,6 +2071,51 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     shapes.push({ m, base: new THREE.Vector3(x, y, z), sp: 0.4 + i * 0.13, par: 0.6 + (i % 3) * 0.35 });
   });
 
+  /* ===== CHRISTMAS START (3D): delete this whole block after the season ===== */
+  if (window.XMAS) {
+    const mat = (c, o) => new THREE.MeshPhysicalMaterial(Object.assign({ color: lin(c), roughness: 0.45, clearcoat: 0.5 }, o));
+    const red = mat('#d62839'), white = mat('#ffffff', { roughness: 0.9, clearcoat: 0 }), green = mat('#1f8a4c'), gold = mat('#ffc83d', { metalness: 0.4, roughness: 0.25 });
+    // Santa hat, tilted to the left so the click cursor on the right stays visible
+    const hat = new THREE.Group();
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.15, 40), red); cone.position.y = 0.55; cone.rotation.z = 0.22; cone.position.x = -0.08; hat.add(cone);
+    const brim = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.17, 18, 48), white); brim.rotation.x = Math.PI / 2; hat.add(brim);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.19, 24, 16), white); pom.position.set(-0.24, 1.1, 0); hat.add(pom);
+    hat.position.set(-0.32, 0.86, 0.12); hat.rotation.set(-0.12, 0, 0.42);
+    head.add(hat);
+    // red scarf with white stripes where the head meets the arms
+    const scarf = new THREE.Group();
+    const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.15, 16, 60), red); wrap.rotation.x = Math.PI / 2; scarf.add(wrap);
+    [0.6, 1.2].forEach(a => { const st = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.155, 8, 60, 0.16), white); st.rotation.set(Math.PI / 2, 0, a); scarf.add(st); });
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.6, 0.1), red); tail.position.set(0.45, -0.28, 0.7); tail.rotation.set(0.25, 0, -0.25); scarf.add(tail);
+    scarf.position.y = -0.18; body.add(scarf);
+    // ornaments and a tree float gently in the background (desktop only, like the other shapes)
+    const deco = [];
+    const fit = () => deco.forEach(o => { o.visible = innerWidth > 900; });
+    addEventListener('resize', fit, { passive: true });
+    const sway = (g, part, fn) => { part.onBeforeRender = () => fn(performance.now() / 1000, g); deco.push(g); };
+    const ball = (c, x, y, z, i) => {
+      const g = new THREE.Group();
+      g.add(new THREE.Mesh(new THREE.SphereGeometry(0.32, 32, 24), mat(c, { metalness: 0.3, roughness: 0.2, clearcoat: 1 })));
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.1, 16), gold); cap.position.y = 0.34; g.add(cap);
+      g.position.set(x, y, z); scene.add(g);
+      sway(g, cap, (t, o) => { o.rotation.z = Math.sin(t * 0.9 + i) * 0.25; o.position.y = y + Math.sin(t * 0.7 + i * 2) * 0.2; });
+    };
+    ball('#d62839', 2.2, 2.7, -5, 0); ball('#ffc83d', 6.6, 0.6, -5, 1); ball('#1f8a4c', -2.6, -5.2, -5, 2);
+    const tree = new THREE.Group();
+    [[0.9, 0.95, 0], [0.7, 0.8, 0.55], [0.48, 0.65, 1.05]].forEach(([r, h, y]) => { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 32), green); c.position.y = y; tree.add(c); });
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.35, 16), mat('#7a4a2a')); trunk.position.y = -0.6; tree.add(trunk);
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), gold); star.position.y = 1.5; tree.add(star);
+    ['#d62839', '#ffc83d', '#7ad7ff', '#ffffff'].forEach((c, i) => [0, 1, 2].forEach(k => {
+      const a = i * 1.6 + k * 2.1, yy = -0.25 + k * 0.5, rr = 0.78 - k * 0.22;
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), mat(c, { emissive: lin(c), emissiveIntensity: 0.35 }));
+      b.position.set(Math.cos(a) * rr, yy, Math.sin(a) * rr); tree.add(b);
+    }));
+    tree.position.set(6.3, -3.1, -4); tree.scale.setScalar(1.0); scene.add(tree);
+    sway(tree, star, (t, o) => { o.rotation.y = t * 0.35; o.position.y = -3.1 + Math.sin(t * 0.6) * 0.12; });
+    fit();
+  }
+  /* ===== CHRISTMAS END (3D) ===== */
+
   // bubbles
   const bubbleGeo = new THREE.SphereGeometry(1, 16, 12);
   const bubbleMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, roughness: 0, clearcoat: 1 });
@@ -2495,5 +2599,32 @@ document.addEventListener('click',function(e){
   ctTrack(ev,{link_text:(a.textContent||'').trim().slice(0,80),link_url:h.slice(0,200),click_location:sec?(sec.id||sec.tagName.toLowerCase()):'page'});
 },true);
 </script>
+<!-- CHRISTMAS START (JS): delete this whole block after the season -->
+<script>
+(function () {
+  if (!window.XMAS) return;   // switch lives in the CHRISTMAS (HTML) block
+  const box = document.getElementById('xmas'); if (!box) return;
+  const root = document.documentElement, bar = box.querySelector('.xmas-bar');
+  box.hidden = false; root.classList.add('xmas-on');
+  let closed = false; try { closed = localStorage.getItem('xmas_bar_closed') === '1'; } catch (e) {}
+  const fit = () => root.style.setProperty('--xb', bar.offsetHeight + 'px');
+  if (closed) bar.remove(); else { root.classList.add('xmas-has-bar'); fit(); addEventListener('resize', fit, { passive: true }); }
+  document.getElementById('xmasClose')?.addEventListener('click', () => {
+    bar.remove(); root.classList.remove('xmas-has-bar');
+    try { localStorage.setItem('xmas_bar_closed', '1'); } catch (e) {}
+  });
+  const heroCtas = document.querySelector('.hero .hero-ctas');
+  if (heroCtas) heroCtas.insertAdjacentHTML('afterbegin', '<p class="xmas-offer"><span aria-hidden="true">🎁</span><span><b>Holiday offer:</b> 30% off your first 3 months when your clinic starts before 31 Jan, plus a free 3-point plan. Request yours by 31 Dec.</span></p>');
+  document.getElementById('xmasCta')?.addEventListener('click', () => { window.ctTrack && ctTrack('holiday_banner_click', { click_location: 'holiday_banner' }); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const snow = document.getElementById('xmasSnow'), n = innerWidth < 768 ? 15 : 40;
+  for (let i = 0; i < n; i++) {
+    const f = document.createElement('i'), s = 3 + Math.random() * 5;
+    f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;--dx:${Math.round(Math.random() * 60 - 30)}px;animation-duration:${10 + Math.random() * 12}s;animation-delay:${-Math.random() * 22}s`;
+    snow.appendChild(f);
+  }
+})();
+</script>
+<!-- CHRISTMAS END (JS) -->
 </body>
 </html>
